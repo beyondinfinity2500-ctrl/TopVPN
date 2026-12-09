@@ -15,9 +15,17 @@ const faqs = [
 ];
 
 const tags = ['contact', 'support', 'help'];
+
+const hreflang = [
+  { lang: 'en', url: 'https://www.topvpn.top/contact' },
+  { lang: 'ar', url: 'https://www.topvpn.top/ar/contact' },
+  { lang: 'pcm', url: 'https://www.topvpn.top/pcm/contact' },
+  { lang: 'x-default', url: 'https://www.topvpn.top/contact' },
+];
 ---
 
 <BaseLayout
+  hreflang={hreflang}
   title="Contact Us"
   description="Get in touch with TopVPN — order help, advertising inquiries, or general questions. We respond within 2 business days."
   jsonLd={contextWrapper(breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Contact' }]))}

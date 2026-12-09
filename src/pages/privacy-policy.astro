@@ -5,9 +5,17 @@ import Icons from '../components/Icons.astro';
 import { breadcrumbSchema, contextWrapper } from '../lib/schema';
 
 const updatedStr = 'October 2026';
+
+const hreflang = [
+  { lang: 'en', url: 'https://www.topvpn.top/privacy-policy' },
+  { lang: 'ar', url: 'https://www.topvpn.top/ar/privacy-policy' },
+  { lang: 'pcm', url: 'https://www.topvpn.top/pcm/privacy-policy' },
+  { lang: 'x-default', url: 'https://www.topvpn.top/privacy-policy' },
+];
 ---
 
 <BaseLayout
+  hreflang={hreflang}
   title="Privacy Policy"
   description="How TopVPN handles your information. We do not collect personal data beyond what is necessary to operate the site."
   jsonLd={contextWrapper(breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]))}

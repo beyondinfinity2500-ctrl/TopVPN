@@ -5,9 +5,17 @@ import Icons from '../components/Icons.astro';
 import { breadcrumbSchema, contextWrapper } from '../lib/schema';
 
 const updatedStr = 'October 2026';
+
+const hreflang = [
+  { lang: 'en', url: 'https://www.topvpn.top/terms' },
+  { lang: 'ar', url: 'https://www.topvpn.top/ar/terms' },
+  { lang: 'pcm', url: 'https://www.topvpn.top/pcm/terms' },
+  { lang: 'x-default', url: 'https://www.topvpn.top/terms' },
+];
 ---
 
 <BaseLayout
+  hreflang={hreflang}
   title="Terms of Service"
   description="The terms under which TopVPN provides its content and services. Please read before using the site."
   jsonLd={contextWrapper(breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Terms' }]))}

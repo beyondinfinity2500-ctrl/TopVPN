@@ -76,9 +76,17 @@ const faqs = [
 ];
 
 const tags = ['protocols', 'WireGuard', 'OpenVPN', 'V2Ray', 'Shadowsocks', 'guide'];
+
+const hreflang = [
+  { lang: 'en', url: 'https://www.topvpn.top/connection-guide' },
+  { lang: 'ar', url: 'https://www.topvpn.top/ar/connection-guide' },
+  { lang: 'pcm', url: 'https://www.topvpn.top/pcm/connection-guide' },
+  { lang: 'x-default', url: 'https://www.topvpn.top/connection-guide' },
+];
 ---
 
 <BaseLayout
+  hreflang={hreflang}
   title="VPN Protocols Explained: WireGuard, OpenVPN, V2Ray, Shadowsocks"
   description="A plain-language guide to VPN protocols — which to use for streaming, gaming, and restrictive networks. Includes a country-by-country overview."
   jsonLd={contextWrapper(breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Connection Guide' }]))}

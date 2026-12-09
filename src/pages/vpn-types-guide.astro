@@ -26,9 +26,17 @@ const faqs = [
 ];
 
 const tags = ['VPN types', 'dedicated IP', 'shared IP', 'guide'];
+
+const hreflang = [
+  { lang: 'en', url: 'https://www.topvpn.top/vpn-types-guide' },
+  { lang: 'ar', url: 'https://www.topvpn.top/ar/vpn-types-guide' },
+  { lang: 'pcm', url: 'https://www.topvpn.top/pcm/vpn-types-guide' },
+  { lang: 'x-default', url: 'https://www.topvpn.top/vpn-types-guide' },
+];
 ---
 
 <BaseLayout
+  hreflang={hreflang}
   title="Dedicated IP vs Shared IP VPN: Which Do You Need?"
   description="A plain-language comparison of dedicated IP and shared IP VPNs — streaming, banking, remote work, gaming, and more. Find out which fits you."
   jsonLd={contextWrapper(breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'VPN Types Guide' }]))}

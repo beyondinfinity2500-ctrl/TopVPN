@@ -112,9 +112,17 @@ const servers = [
 const countries = [...new Set(servers.map(s => s.country))].sort();
 
 const breadcrumbItems = [{ label: 'Home', href: '/' }, { label: 'VPN Servers' }];
+
+const hreflang = [
+  { lang: 'en', url: 'https://www.topvpn.top/vpn-servers' },
+  { lang: 'ar', url: 'https://www.topvpn.top/ar/vpn-servers' },
+  { lang: 'pcm', url: 'https://www.topvpn.top/pcm/vpn-servers' },
+  { lang: 'x-default', url: 'https://www.topvpn.top/vpn-servers' },
+];
 ---
 
 <BaseLayout
+  hreflang={hreflang}
   title="VPN Server Locations — 100+ WireGuard & VLESS Servers | TopVPN"
   description="Browse every TopVPN VPN server location: 100+ WireGuard servers and VLESS nodes across 50+ countries. Available on every Premium plan from $3 for your first month."
   keywords="vpn server locations, wireguard servers, vless servers, vpn countries list, topvpn servers"

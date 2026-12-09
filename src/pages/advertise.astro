@@ -38,9 +38,17 @@ const principles = [
   { icon: 'shield', title: 'Editorial Independence', text: 'We never sell positive reviews, top rankings, or favorable comparisons. Our editorial opinions stay our own.' },
   { icon: 'check', title: 'A Quality Bar for Partners', text: 'Partners need transparent pricing, a working refund or trial, a documented privacy policy, and reliable apps.' },
 ];
+
+const hreflang = [
+  { lang: 'en', url: 'https://www.topvpn.top/advertise' },
+  { lang: 'ar', url: 'https://www.topvpn.top/ar/advertise' },
+  { lang: 'pcm', url: 'https://www.topvpn.top/pcm/advertise' },
+  { lang: 'x-default', url: 'https://www.topvpn.top/advertise' },
+];
 ---
 
 <BaseLayout
+  hreflang={hreflang}
   title="Advertise on TopVPN — Reach People Ready to Choose"
   description="Partner with TopVPN to reach people actively researching VPNs, privacy, and security. Featured placements, sponsored guides, and comparison visibility."
   jsonLd={contextWrapper(breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Advertise' }]))}

@@ -11,9 +11,17 @@ const allArticles = await getCollection('articles');
 const publishedArticles = allArticles
   .filter((a) => !a.data.draft)
   .sort((a, b) => b.data.updatedDate.getTime() - a.data.updatedDate.getTime());
+
+const hreflang = [
+  { lang: 'en', url: 'https://www.topvpn.top/articles' },
+  { lang: 'ar', url: 'https://www.topvpn.top/ar/articles' },
+  { lang: 'pcm', url: 'https://www.topvpn.top/pcm/articles' },
+  { lang: 'x-default', url: 'https://www.topvpn.top/articles' },
+];
 ---
 
 <BaseLayout
+  hreflang={hreflang}
   title="VPN Articles & Guides"
   description="In-depth VPN guides and articles — country-specific recommendations, privacy tips, and plain-language explanations."
   jsonLd={contextWrapper(breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Articles' }]))}

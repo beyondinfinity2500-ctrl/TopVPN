@@ -97,9 +97,17 @@ const orderJsonLd = [
   breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Buy VPN' }]),
   faqSchema(faqs),
 ];
+
+const hreflang = [
+  { lang: 'en', url: 'https://www.topvpn.top/order-vpn' },
+  { lang: 'ar', url: 'https://www.topvpn.top/ar/order-vpn' },
+  { lang: 'pcm', url: 'https://www.topvpn.top/pcm/order-vpn' },
+  { lang: 'x-default', url: 'https://www.topvpn.top/order-vpn' },
+];
 ---
 
 <BaseLayout
+  hreflang={hreflang}
   title="Buy VPN Online — Premium Plans from $3 First Month"
   description={`Want to ${KEYWORD} without surprises? One-time pricing from $3 for your first month, $5.00/month on the Two-Year plan. No subscription, no automatic renewal. PureVPN available at special prices.`}
   keywords="buy vpn, buy vpn online, buy premium vpn, cheap vpn plans, vpn price comparison, purevpn deal, vpn without subscription"

@@ -8,18 +8,20 @@ import { slugifyTag, SITE } from '../../lib/site';
 
 export async function getStaticPaths() {
   // Both collections contribute tags: English articles and Arabic guides.
+  // Each entry keeps its own language so links point at the URL where the
+  // article is actually published (never at a draft/missing page).
   const all = [
-    ...(await getCollection('articles', ({ data }) => !data.draft)),
-    ...(await getCollection('articlesAr', ({ data }) => !data.draft)),
+    ...(await getCollection('articles', ({ data }) => !data.draft)).map((a) => ({ article: a, lang: 'en' as const })),
+    ...(await getCollection('articlesAr', ({ data }) => !data.draft)).map((a) => ({ article: a, lang: 'ar' as const })),
   ];
-  const tags = [...new Set(all.flatMap((a) => a.data.tags))];
+  const tags = [...new Set(all.flatMap((x) => x.article.data.tags))];
   return tags.map((tag) => ({
     params: { tag: slugifyTag(tag) },
     props: {
       tag,
       articles: all
-        .filter((a) => a.data.tags.includes(tag))
-        .sort((a, b) => b.data.updatedDate.getTime() - a.data.updatedDate.getTime()),
+        .filter((x) => x.article.data.tags.includes(tag))
+        .sort((a, b) => b.article.data.updatedDate.getTime() - a.article.data.updatedDate.getTime()),
     },
   }));
 }
@@ -27,7 +29,7 @@ export async function getStaticPaths() {
 const { tag, articles } = Astro.props;
 const isArabic = /[\u0600-\u06FF]/.test(tag);
 // Every tag archive carries the freshest updatedDate so the sitemap lastmod is truthful.
-const newest = articles.reduce((max, a) => (a.data.updatedDate > max ? a.data.updatedDate : max), articles[0].data.updatedDate);
+const newest = articles.reduce((max, x) => (x.article.data.updatedDate > max ? x.article.data.updatedDate : max), articles[0].article.data.updatedDate);
 const count = articles.length;
 const tagLabel = isArabic ? tag : tag.charAt(0).toUpperCase() + tag.slice(1);
 const tagSlug = slugifyTag(tag); // decoded slug for canonical/sitemap consistency
@@ -47,7 +49,7 @@ const description = isArabic
   dir={isArabic ? 'rtl' : 'ltr'}
   autolink={!isArabic}
   ogLocale={isArabic ? 'ar_AR' : 'en_US'}
-  canonical={`${SITE.url}/tags/${tagSlug}`}
+  canonical={`${SITE.url}/tags/${encodeURIComponent(tagSlug)}`}
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -74,12 +76,12 @@ const description = isArabic
         : `All TopVPN VPN guides about ${tagLabel.toLowerCase()}. ${count} ${count === 1 ? 'guide' : 'guides'}, last updated ${newest.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}.`}
     </p>
 
-    <TagChips chips={[...new Set(articles.flatMap((a) => a.data.tags))].filter((t) => t !== tag)} class="mb-8" />
+    <TagChips chips={[...new Set(articles.flatMap((x) => x.article.data.tags))].filter((t) => t !== tag)} class="mb-8" />
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {articles.map((article) => (
+      {articles.map(({ article, lang }) => (
         <a
-          href={`${isArabic ? '/ar' : ''}/articles/${article.id}`}
+          href={`${lang === 'ar' ? '/ar' : ''}/articles/${article.id}`}
           class="card p-6 block transition-all hover:border-amber-400"
         >
             <div class="flex items-center gap-2 mb-3 text-xs" style="color: var(--color-muted-dark);">

@@ -15,9 +15,17 @@ const faqs = [
 ];
 
 const tags = ['disclosure', 'affiliate', 'transparency'];
+
+const hreflang = [
+  { lang: 'en', url: 'https://www.topvpn.top/affiliate-disclosure' },
+  { lang: 'ar', url: 'https://www.topvpn.top/ar/affiliate-disclosure' },
+  { lang: 'pcm', url: 'https://www.topvpn.top/pcm/affiliate-disclosure' },
+  { lang: 'x-default', url: 'https://www.topvpn.top/affiliate-disclosure' },
+];
 ---
 
 <BaseLayout
+  hreflang={hreflang}
   title="Affiliate Disclosure"
   description="TopVPN earns a commission when you buy through some links, at no extra cost to you. It does not affect our opinions."
   jsonLd={contextWrapper(breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Affiliate Disclosure' }]))}

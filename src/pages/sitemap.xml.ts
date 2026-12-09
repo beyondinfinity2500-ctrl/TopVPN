@@ -30,20 +30,15 @@ const TRANSLATED = [
   '/privacy-policy', '/terms', '/affiliate-disclosure',
 ];
 
-/** Static paths WITHOUT language variants. */
-const staticPaths = [
-  '/order-vpn',
-  '/articles',
-  '/vpn-types-guide',
-  '/connection-guide',
-  '/apps',
-  '/vpn-servers',
-  '/advertise',
-  '/contact',
-  '/affiliate-disclosure',
-  '/privacy-policy',
-  '/terms',
-];
+/** Percent-encode every path segment (scheme/host stay raw) so non-ASCII
+  * slugs (Arabic tag pages) are emitted as standard URI-encoded URLs. */
+function encodeLoc(url: string): string {
+  const hostStart = url.indexOf('//') + 2;
+  const slash = url.indexOf('/', hostStart);
+  const origin = url.slice(0, slash);
+  const path = url.slice(slash);
+  return origin + path.split('/').map(encodeURIComponent).join('/');
+}
 
 /** Absolute URL for a language variant of a base path. Must match each page's
  *  canonical exactly: home is "https://www.topvpn.top/", variants have no
@@ -57,9 +52,9 @@ function urlFor(basePath: string, prefix: string): string {
 
 function alternateLinks(basePath: string): string {
   const links = LANGS.map(
-    (lang) => `    <xhtml:link rel="alternate" hreflang="${lang.hreflang}" href="${urlFor(basePath, lang.prefix)}"/>`,
+    (lang) => `    <xhtml:link rel="alternate" hreflang="${lang.hreflang}" href="${encodeLoc(urlFor(basePath, lang.prefix))}"/>`,
   );
-  links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${urlFor(basePath, '')}"/>`);
+  links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${encodeLoc(urlFor(basePath, ''))}"/>`);
   return links.join('\n');
 }
 
@@ -90,27 +85,22 @@ export const GET: APIRoute = async () => {
   for (const basePath of TRANSLATED) {
     for (const lang of LANGS) {
       urlEntries.push(
-        `  <url>\n    <loc>${urlFor(basePath, lang.prefix)}</loc>\n    <lastmod>${SITE.updated}</lastmod>\n${alternateLinks(basePath)}\n  </url>`,
+        `  <url>\n    <loc>${encodeLoc(urlFor(basePath, lang.prefix))}</loc>\n    <lastmod>${SITE.updated}</lastmod>\n${alternateLinks(basePath)}\n  </url>`,
       );
     }
-  }
-
-  // Untranslated static pages.
-  for (const path of staticPaths) {
-    urlEntries.push(`  <url>\n    <loc>${SITE.url}${path}</loc>\n    <lastmod>${SITE.updated}</lastmod>\n  </url>`);
   }
 
   // English articles (each carries its own real updatedDate).
   for (const a of articles) {
     const lastmod = a.data.updatedDate.toISOString().split('T')[0];
-    urlEntries.push(`  <url>\n    <loc>${SITE.url}/articles/${a.id}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`);
+    urlEntries.push(`  <url>\n    <loc>${encodeLoc(`${SITE.url}/articles/${a.id}`)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`);
   }
 
   // Arabic articles: paired with the English article of the same id.
   for (const a of articlesAr) {
     const lastmod = a.data.updatedDate.toISOString().split('T')[0];
     urlEntries.push(
-      `  <url>\n    <loc>${SITE.url}/ar/articles/${a.id}</loc>\n    <lastmod>${lastmod}</lastmod>\n${articleAlternates(a.id, englishIds)}\n  </url>`,
+      `  <url>\n    <loc>${encodeLoc(`${SITE.url}/ar/articles/${a.id}`)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${articleAlternates(a.id, englishIds)}\n  </url>`,
     );
   }
 
@@ -119,7 +109,7 @@ export const GET: APIRoute = async () => {
   for (const tag of tags) {
     const matches = [...articles, ...articlesAr].filter((a) => a.data.tags.includes(tag));
     const newest = matches.reduce((max, a) => (a.data.updatedDate > max ? a.data.updatedDate : max), matches[0].data.updatedDate);
-    urlEntries.push(`  <url>\n    <loc>${SITE.url}/tags/${slugifyTag(tag)}</loc>\n    <lastmod>${newest.toISOString().split('T')[0]}</lastmod>\n  </url>`);
+    urlEntries.push(`  <url>\n    <loc>${encodeLoc(`${SITE.url}/tags/${slugifyTag(tag)}`)}</loc>\n    <lastmod>${newest.toISOString().split('T')[0]}</lastmod>\n  </url>`);
   }
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
