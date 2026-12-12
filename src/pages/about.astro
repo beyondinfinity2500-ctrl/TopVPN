@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icons from '../components/Icons.astro';
 import AuthorBio from '../components/AuthorBio.astro';
 import { breadcrumbSchema, contextWrapper, personSchema, orgSchema } from '../lib/schema';
+import AdSlot from '../components/AdSlot.astro';
 
 const hreflang = [
   { lang: 'en', url: 'https://www.topvpn.top/about' },
@@ -147,6 +148,8 @@ const hreflang = [
       </div>
     </div>
   </section>
+
+  <AdSlot />
 
   <section class="py-12 md:py-16" style="background: var(--color-bg-alt);">
     <div class="container-max text-center max-w-2xl mx-auto">

@@ -119,8 +119,13 @@ const planCta =
     {/* Google Search Console verification: replace CONTENT, then uncomment */}
     {/* <meta name="google-site-verification" content="YOUR_VERIFICATION_TOKEN" /> */}
 
-    {/* Google AdSense: replace ca-pub-XXXX, set SITE.ads = true in src/lib/site.ts, then uncomment */}
-    {/* <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script> */}
+    {SITE.ads && (
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2717108202125118"
+        crossorigin="anonymous"
+      ></script>
+    )}
 
     {jsonLdArray.map((obj) => (
       <script type="application/ld+json" set:html={JSON.stringify(obj)} />

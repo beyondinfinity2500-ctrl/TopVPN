@@ -6,6 +6,7 @@ import Icons from '../components/Icons.astro';
 import NewsiqAd from '../components/newsiq/NewsiqAd.astro';
 import { newsiqInline } from '../data/newsiq-ads';
 import { breadcrumbSchema, faqSchema, contextWrapper } from '../lib/schema';
+import AdSlot from '../components/AdSlot.astro';
 
 const updatedStr = 'November 2026';
 
@@ -135,6 +136,8 @@ const hreflang = [
       <div class="card p-4 mb-6 text-sm" style="background: var(--color-bg-alt);">
         <p style="color: var(--color-muted);"><strong style="color: var(--color-text);">Quick answer:</strong> Install the VPN app on every phone, laptop, and tablet you use. For smart TVs and game consoles, set up the VPN on your router instead. VPN laws differ by country — check local rules before use.</p>
       </div>
+
+    <AdSlot />
 
       <TagChips chips={tags} class="mb-6" />
     </div>

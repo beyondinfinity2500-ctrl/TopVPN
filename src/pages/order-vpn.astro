@@ -16,6 +16,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FAQ from '../components/FAQ.astro';
 import Icons from '../components/Icons.astro';
 import NewsiqAd from '../components/newsiq/NewsiqAd.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { newsiqInline } from '../data/newsiq-ads';
 import { breadcrumbSchema, faqSchema, contextWrapper } from '../lib/schema';
 import { formatUsd } from '../lib/premium';
@@ -132,6 +133,8 @@ const hreflang = [
         <strong style="color: var(--color-text);">Transparency note:</strong> The only external link on this page (PureVPN) is an affiliate link — we may earn a commission at no extra cost to you. Our own plans are sold directly on this site.
       </p>
     </div>
+
+    <AdSlot />
 
     <!-- ===== TopVPN's own plans ===== -->
     <h2 class="text-2xl font-bold mb-2" style="font-family: var(--font-heading);">

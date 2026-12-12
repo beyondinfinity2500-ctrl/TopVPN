@@ -5,6 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icons from '../../components/Icons.astro';
 import TagChips from '../../components/TagChips.astro';
 import { slugifyTag, SITE } from '../../lib/site';
+import AdSlot from '../../components/AdSlot.astro';
 
 export async function getStaticPaths() {
   // Both collections contribute tags: English articles and Arabic guides.
@@ -93,5 +94,7 @@ const description = isArabic
           </a>
         ))}
     </div>
+
+    <AdSlot />
   </section>
 </BaseLayout>

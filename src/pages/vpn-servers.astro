@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { breadcrumbSchema, contextWrapper } from '../lib/schema';
+import AdSlot from '../components/AdSlot.astro';
 
 const servers = [
   { country: 'United States', city: 'Los Angeles', address: 'us1.ipcover.net', protocol: 'WireGuard' },
@@ -144,6 +145,8 @@ const hreflang = [
       </div>
       <a href="/order-vpn" class="btn-gold text-sm shrink-0" style="min-height: 44px;">Buy VPN — get all servers</a>
     </div>
+
+    <AdSlot />
 
     <div class="mb-6">
       <p class="text-sm" style="color: var(--color-muted);">
