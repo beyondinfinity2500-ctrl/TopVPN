@@ -10,7 +10,6 @@ import Icons from '../components/Icons.astro';
 import type { CollectionEntry } from 'astro:content';
 import { articleSchema, breadcrumbSchema, faqSchema, contextWrapper } from '../lib/schema';
 import { SITE } from '../lib/site';
-import AuthorBio from '../components/AuthorBio.astro';
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -120,10 +119,6 @@ if (faqMatches.length > 0) {
         )}
 
         <TagChips chips={tags} class="mb-6" />
-
-        <div class="mb-6">
-          <AuthorBio variant="compact" lang={lang} />
-        </div>
 
         {legalNote && (
           <div class="card p-4 mb-6 text-sm" style="border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.05);">
