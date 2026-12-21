@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PremiumPlans from '../components/PremiumPlans.astro';
-import PureVPNAlternative from '../components/PureVPNAlternative.astro';
 import FAQ from '../components/FAQ.astro';
 import Icons from '../components/Icons.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -127,8 +126,6 @@ const faqs = [
   <!-- Primary product: TopVPN Premium plans -->
   <PremiumPlans locale="pcm" />
 
-  <!-- Separate affiliate alternative (PureVPN) — kept below our own plans -->
-  <PureVPNAlternative locale="pcm" />
 
   <AdSlot />
 
@@ -159,7 +156,7 @@ const faqs = [
       <div class="text-center mb-10">
         <span class="eyebrow">What matters</span>
         <h2 class="section-title">Wetin to look for for better VPN</h2>
-        <p class="section-sub">Whether you pick us or another provider, na these things matter.</p>
+        <p class="section-sub">These are the service features and practical details customers should understand before choosing a plan.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {criteria.map((c) => (
