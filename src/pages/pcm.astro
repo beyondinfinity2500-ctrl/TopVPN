@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PremiumPlans from '../components/PremiumPlans.astro';
+import PureVPNAlternative from '../components/PureVPNAlternative.astro';
 import FAQ from '../components/FAQ.astro';
 import Icons from '../components/Icons.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -125,6 +126,9 @@ const faqs = [
 
   <!-- Primary product: TopVPN Premium plans -->
   <PremiumPlans locale="pcm" />
+
+  <!-- Existing PureVPN banner retained as requested. -->
+  <PureVPNAlternative locale="pcm" />
 
 
   <AdSlot />
