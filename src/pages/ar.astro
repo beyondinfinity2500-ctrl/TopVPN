@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PremiumPlans from '../components/PremiumPlans.astro';
-import PureVPNAlternative from '../components/PureVPNAlternative.astro';
 import FAQ from '../components/FAQ.astro';
 import Icons from '../components/Icons.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -155,8 +154,6 @@ const premiumProductSchema = {
   <!-- Primary product: TopVPN Premium plans -->
   <PremiumPlans locale="ar" />
 
-  <!-- Separate affiliate alternative (PureVPN) — kept below our own plans -->
-  <PureVPNAlternative locale="ar" />
 
   <AdSlot />
 
@@ -187,7 +184,7 @@ const premiumProductSchema = {
       <div class="text-center mb-10">
         <span class="eyebrow">ما يهم حقًا</span>
         <h2 class="section-title">ماذا تبحث عنه في خدمة في بي ان جيدة</h2>
-        <p class="section-sub">سواء اخترتنا أو مزودًا آخر، هذه هي العوامل التي تحدث فرقًا فعليًا.</p>
+        <p class="section-sub">هذه هي خصائص الخدمة والتفاصيل العملية التي ينبغي معرفتها قبل اختيار الباقة.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {criteria.map((c) => (
