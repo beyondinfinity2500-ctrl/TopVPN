@@ -1,44 +1,31 @@
 /**
- * The human editorial voice behind TopVPN.
- *
- * NOTE: this is a team byline rather than a single named individual. Keep every
- * claim here truthful — E-E-A-T signals only help when they describe how the
- * work is genuinely produced. Do not invent credentials, employer names, or
- * hands-on test counts that are not real.
+ * TopVPN service and customer experience profile.
+ * Keep operational and reseller claims aligned with the actual service agreement.
  */
 export interface Author {
-  /** Full name as it should appear in bylines and Person schema. */
   name: string;
-  /** Professional title shown under the name. */
   role: string;
-  /** One-line summary used on cards and the About page. */
   summary: string;
-  /** Longer biography for the author block. */
   bio: string;
-  /** What this person is responsible for on TopVPN. */
   responsibilities: string[];
-  /** Honest statement of how reviews are actually produced. */
   methodology: string;
-  /** Profile photo, stored under public/. */
   avatar: string;
-  /** Verified social/profile links for the Person schema `sameAs`. */
   sameAs: string[];
 }
 
 export const AUTHOR: Author = {
-  name: 'TopVPN Editorial Team',
-  role: 'Independent VPN & Privacy Research Team',
-  summary:
-    'The research and editorial team behind TopVPN. We publish plain-language comparisons and guides about VPN services, online privacy, and safe access to the open internet.',
-  bio: 'TopVPN exists for one reason: to make choosing a VPN easier and more transparent. We research and compare well-known VPN providers side by side — privacy policies, jurisdictions, speeds, server coverage, real prices, and device support — and explain what the differences actually mean for the person buying the service. Our revenue comes from affiliate commissions earned when readers buy through our links. That model funds the research and keeps every guide free, and it is disclosed openly on every page that carries an affiliate link. It never changes what we write: comparisons are built from verifiable facts, and when a provider has a weakness, we report it.',
+  name: 'TopVPN Service Team',
+  role: 'VPN Service & Customer Support',
+  summary: 'The team responsible for TopVPN Premium, customer accounts, service access and support.',
+  bio: 'TopVPN focuses on making VPN access straightforward: clear one-time plans, secure checkout, account-based service management and customer support. TopVPN Premium is offered by TopVPN as a reseller. The underlying network and infrastructure are provided by the upstream service partner; TopVPN manages the customer-facing purchase and account experience. We explain what customers are buying, how long each plan lasts, how to access their service details and how to contact us for help. We do not claim to own or operate the underlying VPN network.',
   responsibilities: [
-    'Researching and writing every guide and comparison published on TopVPN',
-    'Verifying provider claims against their published privacy policies and independent audit reports',
-    'Keeping country guides current as laws and service availability change',
-    'Applying the same four criteria — privacy, speed, access, and value — to every provider we cover',
+    'Managing the TopVPN Premium customer purchase and account experience',
+    'Helping customers access and manage their VPN service details',
+    'Providing clear information about plans, one-time payments and manual renewals',
+    'Handling customer questions and service-related support',
+    'Communicating service limitations and changes accurately',
   ],
-  methodology:
-    'Every provider is evaluated against the same four criteria, applied identically across the whole comparison. Where we use a service hands-on, we describe what we found. Where we have not tested something ourselves, we rely on the provider’s own published documentation and any independent audit reports, and we say so plainly rather than implying first-hand experience. Prices shown are indicative because they change frequently; each comparison links to the provider so readers can confirm current pricing before buying.',
+  methodology: 'TopVPN describes its own plans, checkout, account features and customer support based on the service currently offered on this website. Network performance, server locations, protocols and availability may depend on the upstream VPN service partner and the customer’s location, device and network. We avoid presenting provider-supplied specifications as independent hands-on test results, and we do not promise that every connection will perform identically.',
   avatar: '/authors/editor.svg',
   sameAs: [],
 };
